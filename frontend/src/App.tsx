@@ -198,8 +198,11 @@ function HistorySidebar({ onSelect }: { onSelect: (result: any) => void }) {
 
 // ── Main App ──────────────────────────────────────────────────────────────────
 
+const DEMO_COMPLAINT = "Someone claiming to be a CBI officer called me on Telegram and said a parcel in my name contained illegal items. He sent a fake arrest warrant from notice@example.com and told me to transfer ₹50,000 by UPI within 30 minutes to avoid arrest. He insisted I stay on the video call and keep it secret from my family. I took screenshots and hung up before sending any money.";
+
 function App() {
   const [message, setMessage] = useState("");
+  const [savedDraft, setSavedDraft] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -235,7 +238,22 @@ function App() {
 
       <HistorySidebar onSelect={setAnalysis} />
 
-      <textarea rows={8}
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10 }}>
+        <label htmlFor="complaint" style={{ fontSize: 14, fontWeight: 600 }}>
+          {savedDraft === null ? "Complaint" : "Fictional demo · Digital arrest scam"}
+        </label>
+        <button type="button" disabled={loading}
+          onClick={() => {
+            setMessage(savedDraft ?? DEMO_COMPLAINT);
+            setSavedDraft(savedDraft === null ? message : null);
+            setError(null);
+            setAnalysis(null);
+          }}
+          style={{ background: "#23193b", border: "1px solid #6746a5", color: "#d8c4ff", borderRadius: 8, padding: "7px 12px", fontSize: 14, cursor: loading ? "wait" : "pointer" }}>
+          {savedDraft === null ? "Try a demo complaint" : savedDraft ? "Restore my draft" : "Clear demo"}
+        </button>
+      </div>
+      <textarea id="complaint" rows={8}
         style={{ width: "100%", padding: 14, fontSize: 15, borderRadius: 10, border: "1px solid #2e2e3a", background: "#0f1015", color: "#f3f4f6", boxSizing: "border-box", resize: "vertical" }}
         placeholder="Paste a suspicious message or complaint..."
         value={message}

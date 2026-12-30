@@ -1,9 +1,9 @@
 import re
-from llm import llm
+from llm import structured_llm
 from agents.schemas import EntityResult
 from utils.normalizers import normalize_entities
 
-_structured_llm = llm.with_structured_output(EntityResult)
+_structured_llm = structured_llm(EntityResult)
 
 # Known UPI payment handle suffixes
 UPI_SUFFIXES = {

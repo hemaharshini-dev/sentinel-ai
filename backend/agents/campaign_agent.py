@@ -1,10 +1,10 @@
 import logging
-from llm import llm
+from llm import structured_llm
 from agents.schemas import CampaignResult
 
 logger = logging.getLogger(__name__)
 
-_structured_llm = llm.with_structured_output(CampaignResult)
+_structured_llm = structured_llm(CampaignResult)
 
 
 def profile_campaign(intelligence: dict) -> dict:

@@ -1,7 +1,7 @@
-from llm import llm
+from llm import structured_llm
 from agents.schemas import InvestigationResult
 
-_structured_llm = llm.with_structured_output(InvestigationResult)
+_structured_llm = structured_llm(InvestigationResult)
 
 
 def investigate(message: str) -> dict:

@@ -1,11 +1,11 @@
 import logging
-from llm import llm
+from llm import structured_llm
 from agents.schemas import RiskFactorsResult
 from agents.entity_agent import get_flat_values
 
 logger = logging.getLogger(__name__)
 
-_structured_llm = llm.with_structured_output(RiskFactorsResult)
+_structured_llm = structured_llm(RiskFactorsResult)
 
 SEVERITY_THRESHOLDS = [
     (76, "CRITICAL"),

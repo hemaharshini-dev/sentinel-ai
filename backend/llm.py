@@ -16,3 +16,7 @@ llm = ChatGroq(
     api_key=os.getenv("GROQ_API_KEY"),
     temperature=0,
 )
+
+
+def structured_llm(schema):
+    return llm.with_structured_output(schema, method="json_schema", strict=True)

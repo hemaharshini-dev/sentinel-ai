@@ -1,11 +1,11 @@
 import logging
-from llm import llm
+from llm import structured_llm
 from agents.schemas import GuidanceResult
 from agents.entity_agent import get_flat_values
 
 logger = logging.getLogger(__name__)
 
-_structured_llm = llm.with_structured_output(GuidanceResult)
+_structured_llm = structured_llm(GuidanceResult)
 
 # Hardcoded constants — never left to the LLM to generate
 CYBERCRIME_HELPLINE = "1930"

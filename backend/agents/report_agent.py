@@ -1,7 +1,7 @@
-from llm import llm
+from llm import structured_llm
 from agents.schemas import ReportResult
 
-_structured_llm = llm.with_structured_output(ReportResult)
+_structured_llm = structured_llm(ReportResult)
 
 
 def generate_report(state) -> dict:

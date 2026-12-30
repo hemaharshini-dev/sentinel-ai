@@ -1,7 +1,7 @@
-from llm import llm
+from llm import structured_llm
 from agents.schemas import CrisisResult
 
-_structured_llm = llm.with_structured_output(CrisisResult)
+_structured_llm = structured_llm(CrisisResult)
 
 
 def crisis_response(analysis, user_reply) -> dict:
